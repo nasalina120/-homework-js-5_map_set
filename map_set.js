@@ -17,8 +17,13 @@ console.log(map.get(2));
 console.log("map.has() :>> ", map.has(2));
 console.log("map.has() :>> ", map.has(3));
 
-console.log([...map.keys()]);
-console.log([...map.values()]);
+for (const key of map.keys()) {
+  console.log(key);
+}
+
+for (const value of map.values()) {
+  console.log(value);
+}
 
 // Task 2
 const vocabulary = new Map();
