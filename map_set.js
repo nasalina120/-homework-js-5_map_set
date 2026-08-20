@@ -19,3 +19,19 @@ console.log("map.has() :>> ", map.has(3));
 
 console.log([...map.keys()]);
 console.log([...map.values()]);
+
+// Task 2
+const vocabulary = new Map();
+vocabulary.set("1", "first").set("3", "third");
+
+const textNumber =
+  "This year I will enter the 1 grade. I have two brothers. I am the 3 child of my parents.";
+
+function textNumtoWords(text) {
+  return text
+    .split(" ")
+    .map((w) => (vocabulary.has(w) ? vocabulary.get(w) : w))
+    .join(" ");
+}
+const textWords = textNumtoWords(textNumber);
+console.log("textWords :>> ", textWords);
