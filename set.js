@@ -27,3 +27,23 @@ const arrs3 = [5, 10, 11];
 
 const arrsResult = [...new Set([...arrs2, ...arrs3])];
 console.log("setArrs :>> ", arrsResult);
+
+// 3.1. ⭐ Challenge (за бажанням). З масиву
+const messages = [
+  { id: 1, name: "Ivo", message: "hello", date: new Date() },
+  { id: 2, name: "Ivo", message: "how are you", date: new Date() },
+  { id: 3, name: "Wally", message: "hi)", date: new Date() },
+  { id: 4, name: "Wally", message: "fine)", date: new Date() },
+];
+
+const uniqueNames = [...new Set(messages.map((n) => n.name))];
+console.log("nameSet :>> ", uniqueNames);
+
+const mapUser = new Map();
+
+messages.forEach((n) => {
+  const userMessage = { message: n.message, date: n.date };
+  if (!mapUser.has(n.name)) mapUser.set(n.name, [userMessage]);
+  else mapUser.get(n.name).push(userMessage);
+});
+console.log("mapUser :>> ", mapUser);
